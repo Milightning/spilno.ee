@@ -25,9 +25,45 @@ html {
 }
 
 body {
-    font-family: system-ui, -appl/*  */e-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif, serif;
+    font-family: 'Noto Sans', system-ui, -appl/*  */e-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif, serif;
     color: var(--text-color);
     background-color: var(--background-color);
     max-width: 1400px;
     margin: 0px auto;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+/* Navigation Bar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 40px;
+    height: 80px;
+}
+
+nav .leading a {
+    color: var(--text-color);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+nav .trailing a {
+    color: var(--text-color);
+    margin: 0px 8px;
+}
+
+nav .trailing a:last-child {
+    color: var(--background-color);
+    background-color: var(--text-color);
+    padding: 4px 16px;
+    border-radius: 4px;
+}
+
+nav .trailing a span {
+    margin-left: 4px;
 }
