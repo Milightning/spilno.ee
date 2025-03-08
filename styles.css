@@ -43,19 +43,47 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 0px 40px;
-    height: 80px;
+    height: 120px;
 }
 
-nav .leading a {
+/* Logo container */
+nav .logo {
+    display: flex;
+    align-items: center; /* Aligns text and logo vertically */
+    justify-content: left; /* Aligns logo section to the left */
+}
+
+/* Make the whole link clickable */
+nav .logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none; /* Remove default underline */
+    gap: 15px; /* Space between logo and text */
+}
+
+nav .logo img {
+    height: 120px; /* Adjust size */
+    width: auto;
+    max-width: 220px; /* Prevent oversized scaling */
+    transition: opacity 0.3s ease-in-out;
+}
+
+nav .logo-title {
+    font-size: xx-large; /* Make text larger */
+    font-weight: bold;
     color: var(--text-color);
-    font-size: 28px;
-    font-weight: 600;
+    line-height: 1;
+}
+
+nav .logo a:hover img,
+nav .logo a:hover .logo-title {
+    opacity: 0.8;
 }
 
 nav .trailing a {
     font-size: small;
     color: var(--text-color);
-    margin: 0px 4px;
+    margin: 0px 16px;
 }
 
 nav .trailing a:last-child {
@@ -100,12 +128,6 @@ nav .trailing a span {
     opacity: 0.7;
 }
 
-.foreword-section .logo{
-    flex: 2;
-    display: flex;
-    justify-content: right;
-}
-
 .foreword-section .logo img{
     width: 300px;
     border-radius: 50%;
@@ -125,7 +147,7 @@ nav .trailing a span {
     }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
     /* Navigation bar */
     nav {
         padding: 0 16px ;
