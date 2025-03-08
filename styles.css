@@ -53,8 +53,9 @@ nav .leading a {
 }
 
 nav .trailing a {
+    font-size: small;
     color: var(--text-color);
-    margin: 0px 8px;
+    margin: 0px 4px;
 }
 
 nav .trailing a:last-child {
@@ -84,26 +85,19 @@ nav .trailing a span {
 }
 
 .foreword-section .text h2{
-    font-size: 44px;
+    font-size: medium;
 }
 
-.foreword-section .text .links{
-    margin-top: 24px;
-}
-
-.foreword-section .text .links a{
+.social-links a {
+    font-size: xx-large;
+    margin-right: 15px;
     display: inline-block;
-    padding: 4px 12px;
-    border: 2px solid var(--link-color);
-    border-radius: 4px;
-    margin-right: 8px;
-    margin-bottom: 8px;
-    transition: 1s;
+    padding: 10px;  /* Add padding for better clickability */
 }
 
-.foreword-section .text .links a:hover{
-    color: var(--text-color);
-    border: 2px solid var(--text-color);
+
+.social-links a:hover {
+    opacity: 0.7;
 }
 
 .foreword-section .logo{
