@@ -62,8 +62,9 @@ nav .logo a {
 }
 
 nav .logo img {
-    height: 120px; /* Adjust size */
+    height: 80px; /* Adjust size */
     width: auto;
+    border-radius: 50%;
     max-width: 220px; /* Prevent oversized scaling */
     transition: opacity 0.3s ease-in-out;
 }
@@ -147,7 +148,7 @@ nav .trailing a span {
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 950px) {
     /* Navigation bar */
     nav {
         padding: 0 16px ;
