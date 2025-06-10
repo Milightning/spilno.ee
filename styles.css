@@ -17,6 +17,7 @@ html {
 body {
   font-family: "Poppins", sans-serif;
   background-color: var(--background-color);
+  max-width: 1400px;
 }
 
 a {
@@ -222,6 +223,76 @@ nav .right a {
   color: var(--link-color);
 }
 
+/* Section 7: Contacts */
+.contacts-section {
+  padding: 60px 40px;
+  margin-bottom: 100px;
+}
+
+.contacts-section .contacts-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.contacts-section .contacts-container .contact-info {
+  flex: 1 1 300px;
+}
+
+.contacts-section .contacts-container .contact-info h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.contacts-section .contacts-container .contact-info p {
+  margin: 8px 0;
+  font-size: 20px;
+}
+
+.contacts-section .contacts-container .contact-info .social-links a {
+  color: var(--text-color);
+  margin: 0 8px;
+  font-size: 20px;
+}
+
+.contacts-section .contacts-container .contact-form {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contacts-section .contacts-container .contact-form label {
+  margin: 12px 0 4px;
+}
+
+.contacts-section .contacts-container .contact-form input,
+.contacts-section .contacts-container .contact-form textarea {
+  font-family: 'Poppins', sans-serif;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  resize: none;
+}
+
+.contacts-section .contacts-container .contact-form button {
+  padding: 12px;
+  margin-top: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: #fff;
+  background-color: var(--link-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.contacts-section .contacts-container .contact-form button:hover {
+  filter: brightness(.9);
+}
+
 @media (max-width: 740px) {
   /* Section 1: Intro */
   .intro {
@@ -245,16 +316,21 @@ nav .right a {
 
   /* Section 1: Intro */
   .intro {
-    padding: 0 12px;
+    padding: 0 20px;
   }
 
   /* Section 2: Support */
   .support-section {
-    padding: 0 12px;
+    padding: 0 20px;
   }
 
   /* Section 5: Documents */
   .documents-section {
-    padding: 0 12px;
+    padding: 0 20px;
+  }
+
+  /* Section 7: Contacts */
+  .contacts-section {
+    padding: 0 20px;
   }
 }
