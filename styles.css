@@ -192,6 +192,36 @@ nav .right a {
   border: 2px solid var(--text-color);
 }
 
+/* Section 5: Documents */
+.documents-section {
+  padding: 60px 40px;
+}
+
+.documents-section h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.documents-section .documents-list {
+  padding-left: 20px;
+  list-style-type: disc;
+  max-width: 600px;
+}
+
+.documents-section .documents-list li {
+  margin-bottom: 4px;
+}
+
+.documents-section .documents-list a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.documents-section .documents-list a:hover {
+  color: var(--link-color);
+}
+
 @media (max-width: 740px) {
   /* Section 1: Intro */
   .intro {
@@ -220,6 +250,11 @@ nav .right a {
 
   /* Section 2: Support */
   .support-section {
+    padding: 0 12px;
+  }
+
+  /* Section 5: Documents */
+  .documents-section {
     padding: 0 12px;
   }
 }
