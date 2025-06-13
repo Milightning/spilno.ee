@@ -330,6 +330,31 @@ nav .right a {
   filter: brightness(.9);
 }*/
 
+/* Section 8: Partners */
+.partners-section {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+}
+
+.partners-section h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.partners-section .partners-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.partners-section .partners-logos img {
+  height: 60px;
+  object-fit: contain;
+  max-width: 150px;
+}
+
 @media (max-width: 740px) {
   /* Section 1: Intro */
   .intro {
