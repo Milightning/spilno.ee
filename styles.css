@@ -173,6 +173,11 @@ nav .right a {
   justify-content: space-between;
 }
 
+.workshops-section .workshop-cards .text h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
 .workshops-section .workshop-cards .text p {
   margin-bottom: 20px;
   color: var(--text-color);
