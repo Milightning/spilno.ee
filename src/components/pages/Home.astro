@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import { content, links, path, type Lang } from '../../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+// Highlight the part of the hero title after the dash.
+const [titleMain, titleTail] = t.hero.title.split(' — ');
+---
+<Base lang={lang} page="">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">{t.hero.kicker}</p>
+          <h1><em>{titleMain}</em>{titleTail && <> — {titleTail}</>}</h1>
+          <p class="hero-text">{t.hero.text}</p>
+          <div class="hero-actions">
+            <a class="btn" href={path(lang, 'books/')}><Icon name="search" size={20} />{t.hero.ctaBooks}</a>
+            <a class="btn btn-white" href={path(lang, 'events/')}>{t.hero.ctaEvents}<Icon name="arrow" size={20} /></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob"></div>
+          <div class="blob blob-2"></div>
+          <img src="/images/Logo_1.webp" alt="" width="460" height="460" />
+          <div class="sticker sticker-a"><span><strong>{t.stats[0].value}</strong>{t.stats[0].label}</span></div>
+          <div class="sticker sticker-b"><span>{lang === 'uk' ? <strong>з&nbsp;2022</strong> : <>since<strong>2022</strong></>}</span></div>
+        </div>
+      </div>
+      <div class="stats">
+        {t.stats.map((s) => <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-yellow wave-top wave-bottom" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.events.title}</h2>
+        <p>{t.events.lead}</p>
+      </div>
+      <div class="cards">
+        {t.events.list.map((e) => (
+          <a class="card" href={path(lang, `events/#${e.id}`)} style="text-decoration:none">
+            <span class={`icon-badge ${e.color}`}><Icon name={e.icon} size={32} /></span>
+            <h3>{e.title}</h3>
+            <p>{e.short}</p>
+            <span class="more">{t.events.more}<Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="books-teaser">
+    <div class="wrap search-teaser">
+      <div>
+        <p class="kicker">📚 {t.nav.books}</p>
+        <h2>{t.books.teaserTitle}</h2>
+        <p style="margin-top:12px;color:var(--ink-soft);font-size:1.15rem">{t.books.teaserText}</p>
+      </div>
+      <form class="search-form" action={path(lang, 'books/')} method="get" role="search">
+        <label class="search-field">
+          <span class="sr-only">{t.books.searchLabel}</span>
+          <Icon name="search" size={22} />
+          <input type="search" name="q" placeholder={t.books.searchPlaceholder} autocomplete="off" />
+        </label>
+        <button class="btn btn-blue" type="submit">{t.books.searchButton}</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="band-paper" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>{t.about.title}</h2>
+        <p class="lead">{t.about.lead}</p>
+      </div>
+      <ol class="timeline">
+        {t.about.timeline.map((step) => <li><strong>{step.date}</strong>{step.text}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band-blue wave-top wave-bottom" id="support">
+    <div class="wrap support-grid">
+      <div>
+        <h2 style="margin-bottom:20px">{t.support.title}</h2>
+        {t.support.text.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="support-card">
+        <p>{t.support.tax}</p>
+        <a class="btn" href={links.donate} target="_blank" rel="noopener noreferrer"><Icon name="heart" size={20} />{t.support.button}</a>
+        <small>{t.support.other}</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <h2>{t.faq.title}</h2>
+        <p style="margin-top:14px;color:var(--ink-soft)">{t.faq.note}</p>
+        <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-small btn-white" href={links.telegram} target="_blank" rel="noopener noreferrer"><Icon name="telegram" size={18} />Telegram</a>
+          <a class="btn btn-small btn-white" href={`mailto:${links.email}`}><Icon name="mail" size={18} />Email</a>
+        </p>
+      </div>
+      <div class="faq-list">
+        {t.faq.items.map((item) => (
+          <details>
+            <summary>{item.q}<Icon name="plus" size={22} /></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-paper" id="documents">
+    <div class="wrap">
+      <div class="section-head"><h2>{t.documents.title}</h2></div>
+      <ul class="docs">
+        {t.documents.items.map((d) => (
+          <li><a href={d.href} target="_blank" rel="noopener noreferrer"><Icon name="doc" />{d.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{t.contacts.visit}</p>
+        <h2>{t.contacts.title}</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="icon-badge coral"><Icon name="pin" /></span>
+          <div><strong>{links.address}</strong><a href={links.map} target="_blank" rel="noopener noreferrer">{t.contacts.map}</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="icon-badge yellow"><Icon name="clock" /></span>
+          <div><strong>{lang === 'uk' ? 'Графік' : 'Opening hours'}</strong><span>{t.contacts.hours}</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="icon-badge blue"><Icon name="mail" /></span>
+          <div><strong>Email</strong><a href={`mailto:${links.email}`}>{links.email}</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="icon-badge green"><Icon name="phone" /></span>
+          <div><strong>{lang === 'uk' ? 'Телефон' : 'Phone'}</strong><a href={`tel:${links.phone.replace(/\s/g, '')}`}>{links.phone}</a></div>
+        </div>
+      </div>
+      <div style="margin-top:72px" class="center">
+        <h3 style="color:var(--ink-soft);font-size:1.05rem">{t.partners.title}</h3>
+        <div class="partners">
+          <img src="/images/Integratsiooni Sihtasutuse logo lai.png" alt="Integratsiooni Sihtasutus" loading="lazy" />
+          <img src="/images/kultuurimin_3lovi_eng.png" alt="Kultuuriministeerium" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

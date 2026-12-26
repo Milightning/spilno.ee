@@ -1,0 +1,128 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { content, links, path, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+  /** Page path without language prefix, e.g. '' or 'books/' */
+  page: string;
+  title?: string;
+  description?: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+const t = content[lang];
+const other: Lang = lang === 'uk' ? 'en' : 'uk';
+const site = 'https://spilno.ee';
+const pageTitle = title ? `${title} — ${t.siteName}` : t.meta.title;
+const pageDescription = description ?? t.meta.description;
+const canonical = site + path(lang, page);
+
+const nav = [
+  { href: path(lang, 'books/'), label: t.nav.books, key: 'books/' },
+  { href: path(lang, 'events/'), label: t.nav.events, key: 'events/' },
+  { href: path(lang, '#about'), label: t.nav.about, key: '#about' },
+  { href: path(lang, '#contacts'), label: t.nav.contacts, key: '#contacts' },
+];
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="uk" href={site + path('uk', page)} />
+    <link rel="alternate" hreflang="en" href={site + path('en', page)} />
+    <link rel="alternate" hreflang="x-default" href={site + path('uk', page)} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={`${site}/images/Logo_1.webp`} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#fff7e8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'uk' ? 'Перейти до змісту' : 'Skip to content'}</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={path(lang)}>
+          <img src="/images/Logo_1.webp" alt="" width="48" height="48" />
+          <span>{t.siteName}</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <Icon name="menu" class="i-open" />
+          <Icon name="close" class="i-close" />
+          <span class="sr-only">{t.nav.menu}</span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label={t.nav.menu}>
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.key === page ? 'page' : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn-small btn-heart" href={links.donate} target="_blank" rel="noopener noreferrer">
+            <Icon name="heart" size={18} />{t.nav.support}
+          </a>
+          <a class="lang" href={path(other, page)} hreflang={other} lang={other === 'uk' ? 'uk' : 'en'} title={t.otherLang.name}>
+            {t.otherLang.label}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <a class="brand brand-footer" href={path(lang)}>
+            <img src="/images/Logo_1.webp" alt="" width="44" height="44" />
+            <span>{t.siteName}</span>
+          </a>
+          <p>{links.address}</p>
+          <p><a href={`mailto:${links.email}`}>{links.email}</a> · <a href={`tel:${links.phone.replace(/\s/g, '')}`}>{links.phone}</a></p>
+        </div>
+        <div class="social">
+          <a href={links.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram"><Icon name="telegram" /></a>
+          <a href={links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
+          <a href={links.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon name="facebook" /></a>
+          <a href={`mailto:${links.email}`} aria-label="Email"><Icon name="mail" /></a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© {new Date().getFullYear()} MTÜ Spilno Library</span>
+        <span>{t.footer.made} 💙💛</span>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const header = document.querySelector('.site-header');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        header?.classList.toggle('nav-open', open);
+      });
+      document.querySelectorAll('.site-nav a').forEach((a) =>
+        a.addEventListener('click', () => {
+          toggle?.setAttribute('aria-expanded', 'false');
+          header?.classList.remove('nav-open');
+        }),
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+# Old URLs from the previous site
+Redirect 301 /workshops.html /events/
+ErrorDocument 404 /404.html
