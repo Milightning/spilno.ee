@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import { content, links, type Lang } from '../../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang].books;
+---
+<Base lang={lang} page="books/" title={t.title} description={t.lead}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">📚 {t.teaserTitle}</p>
+      <h1>{t.title}</h1>
+      <p>{t.lead}</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap" id="catalog" data-lang={lang}>
+      <form class="catalog-controls" role="search">
+        <div>
+          <label for="q">{t.searchLabel}</label>
+          <div class="search-field">
+            <Icon name="search" size={22} />
+            <input id="q" type="search" name="q" placeholder={t.searchPlaceholder} autocomplete="off" />
+          </div>
+        </div>
+        <div>
+          <label for="loc">{t.locationLabel}</label>
+          <select id="loc" name="loc" disabled>
+            <option value="">{t.allLocations}</option>
+          </select>
+        </div>
+      </form>
+
+      <p class="catalog-status" role="status" aria-live="polite"></p>
+      <ul class="book-list">
+        {Array.from({ length: 6 }, () => <li class="skeleton" aria-hidden="true"></li>)}
+      </ul>
+      <div class="catalog-more" hidden>
+        <button class="btn btn-white" type="button">{t.showMore}</button>
+      </div>
+
+      <p class="note">
+        <strong>{t.howTitle}.</strong> {t.how}<br />
+        {t.sheetNote} <a href={links.booksSheet} target="_blank" rel="noopener noreferrer">{t.sheetLink}</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initCatalog } from '../../scripts/catalog';
+  const root = document.getElementById('catalog');
+  if (root) initCatalog(root);
+</script>

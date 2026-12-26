@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import { content, links, type Lang } from '../../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const e = t.events;
+---
+<Base lang={lang} page="events/" title={e.title} description={e.pageLead}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{lang === 'uk' ? 'Грай · читай · дружи' : 'Play · read · make friends'}</p>
+      <h1>{e.pageTitle}</h1>
+      <p>{e.pageLead}</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      {e.list.map((ev) => (
+        <article class="event" id={ev.id}>
+          <div>
+            <span class={`icon-badge ${ev.color}`}><Icon name={ev.icon} size={32} /></span>
+            <h2>{ev.title}</h2>
+            {ev.body.map((p) => <p>{p}</p>)}
+            <a class="btn btn-blue" href={links.telegram} target="_blank" rel="noopener noreferrer">
+              <Icon name="telegram" size={20} />{e.register}
+            </a>
+          </div>
+          <ul class={`event-facts ${ev.color}`}>
+            {ev.who && <li><Icon name="users" /><div><strong>{e.whoLabel}</strong>{ev.who}</div></li>}
+            <li><Icon name="clock" /><div><strong>{e.whenLabel}</strong>{ev.when}</div></li>
+            <li><Icon name="pin" /><div><strong>{e.whereLabel}</strong>{links.address}</div></li>
+            <li><Icon name="bag" /><div><strong>{e.bringLabel}</strong>{ev.bring}</div></li>
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band-yellow wave-top">
+    <div class="wrap">
+      <div class="section-head"><h2>{e.howTitle}</h2></div>
+      <ol class="steps">
+        {e.how.map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
+  </section>
+</Base>
