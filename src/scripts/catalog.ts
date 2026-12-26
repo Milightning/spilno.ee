@@ -1,6 +1,7 @@
 // Book catalogue: loads the library's public Google Sheet (CSV export) in the
 // browser, groups copies of the same book and offers search + shelf filter.
 import { content, links, type Lang } from '../i18n/content';
+import coversByIsbn from '../data/covers.json';
 
 interface Book {
   title: string;
@@ -10,8 +11,11 @@ interface Book {
   haystack: string;
   langRank: number;
   sortTitle: string;
+  cover?: number;
+  coverRank?: number;
 }
 
+const covers: Record<string, number> = coversByIsbn;
 const PAGE = 60;
 const HOME_SHELF = 'Maneeži';
 // Catalogue order: these languages first, then all the others together.
@@ -66,6 +70,7 @@ export function buildBooks(rows: string[][]): Book[] {
   const iAuthor = col(/автор|author/, 1);
   const iShelf = col(/полич|shelf|location/, 3);
   const iLang = col(/мова|language/, 5);
+  const iIsbn = col(/isbn/, 4);
 
   const byKey = new Map<string, Book>();
   for (const r of rows.slice(1)) {
@@ -82,8 +87,12 @@ export function buildBooks(rows: string[][]): Book[] {
     }
     book.total++;
     book.langRank = Math.min(book.langRank, rank);
+    const cover = covers[(r[iIsbn] ?? '').replace(/[^0-9X]/gi, '')];
+    // Keep the cover of the edition whose language decides the card's place.
+    if (cover && rank < (book.coverRank ?? Infinity)) Object.assign(book, { cover, coverRank: rank });
     if (shelf) book.shelves.set(shelf, (book.shelves.get(shelf) ?? 0) + 1);
   }
+  for (const b of byKey.values()) if (b.coverRank !== b.langRank) b.cover = undefined;
   const collator = new Intl.Collator('uk', { numeric: true });
   return [...byKey.values()].sort(
     (a, b) => a.langRank - b.langRank || collator.compare(a.sortTitle, b.sortTitle),
@@ -127,14 +136,43 @@ export function initCatalog(root: HTMLElement) {
     spine.setAttribute('aria-hidden', 'true');
     const body = el('div');
     body.append(el('h3', '', b.title), el('p', 'author', b.author || t.unknownAuthor));
+    // One shelf is always visible (ours first); the others open with "more".
+    const shelves = [...b.shelves].sort(
+      ([x], [y]) => Number(y.includes(HOME_SHELF)) - Number(x.includes(HOME_SHELF)),
+    );
     const where = el('div', 'where');
-    for (const [shelf, n] of b.shelves) {
-      const chip = el('span', shelf.includes(HOME_SHELF) ? 'chip home' : 'chip', n > 1 ? `${shelf} × ${n}` : shelf);
-      where.append(chip);
-    }
-    if (b.total > 1) where.append(el('span', 'chip', t.copies(b.total)));
+    const renderShelves = (open: boolean) => {
+      where.replaceChildren(
+        ...(open ? shelves : shelves.slice(0, 1)).map(([shelf, n]) =>
+          el('span', shelf.includes(HOME_SHELF) ? 'chip home' : 'chip', open && n > 1 ? `${shelf} × ${n}` : shelf),
+        ),
+      );
+      if (shelves.length > 1) {
+        const toggle = el('button', 'chip chip-toggle', open ? t.lessShelves : t.moreShelves(shelves.length - 1));
+        toggle.type = 'button';
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.addEventListener('click', () => {
+          renderShelves(!open);
+          where.querySelector<HTMLButtonElement>('.chip-toggle')?.focus();
+        });
+        where.append(toggle);
+      }
+      if (b.total > 1) where.append(el('span', 'chip', t.copies(b.total)));
+    };
+    renderShelves(false);
     body.append(where);
-    li.append(spine, body);
+    if (b.cover) {
+      const img = el('img', 'book-cover');
+      img.loading = 'lazy';
+      img.alt = '';
+      img.onerror = () => {
+        img.replaceWith(spine);
+        li.classList.remove('has-cover');
+      };
+      img.src = `https://covers.openlibrary.org/b/id/${b.cover}-M.jpg`;
+      li.classList.add('has-cover');
+      li.append(img, body);
+    } else li.append(spine, body);
     return li;
   }
 
